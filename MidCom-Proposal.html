@@ -1836,6 +1836,332 @@
     .rd-items{ grid-template-columns:1fr; }
     .rd-tile-goal{ font-size:15px; }
   }
+
+  /* Roadmap - scenario anchor badges */
+  .rd-badge{
+    display:inline-block; margin-top:14px; padding:8px 14px; border-radius:999px;
+    font-family:var(--mono); font-size:12px; letter-spacing:.06em; text-transform:uppercase;
+    font-weight:600; line-height:1.3; max-width:100%;
+  }
+  .rd-badge-basic{ background:var(--lime-tint-soft); color:var(--lime); border:1px solid var(--lime); }
+  .rd-badge-mid{ background:var(--surface-hi); color:var(--text-dim); border:1px solid var(--border); }
+  .rd-badge-enhanced{ background:var(--lime); color:#FFFFFF; border:1px solid var(--lime); font-weight:700; }
+
+  /* MIDCOM data - source attribution */
+  .mc-source{
+    font-family:var(--mono); font-size:12px; letter-spacing:.04em;
+    color:var(--text-muted); font-style:italic; margin:24px 0 0; text-align:left;
+  }
+
+  /* MIDCOM data - vertical bar chart (Panel A) */
+  .mc-bar-chart{
+    display:grid; grid-template-columns:64px 1fr; gap:14px;
+    margin:8px 0 0; height:360px; position:relative;
+  }
+  .mc-bar-yaxis{
+    display:flex; flex-direction:column; justify-content:space-between;
+    font-family:var(--mono); font-size:11px; color:var(--text-muted);
+    text-align:right; padding:6px 0 32px;
+  }
+  .mc-bar-yaxis span{ display:block; }
+  .mc-bar-plot{ position:relative; padding-bottom:28px; }
+  .mc-bar-plot::before{
+    content:""; position:absolute; left:0; right:0; top:0; bottom:28px;
+    background-image: repeating-linear-gradient(to bottom, transparent 0, transparent calc(16.66% - 1px), var(--border) calc(16.66% - 1px), var(--border) 16.66%);
+    pointer-events:none; opacity:.55;
+  }
+  .mc-bars{
+    position:relative; height:calc(100% - 0px); display:flex; align-items:flex-end;
+    justify-content:space-around; gap:18px; padding:0 8px;
+  }
+  .mc-bar-col{
+    flex:1; max-width:88px; display:flex; flex-direction:column; align-items:center;
+    justify-content:flex-end;
+    height:100%; position:relative;
+  }
+  .mc-bar-val{
+    font-family:var(--display); font-weight:800; font-size:15px; letter-spacing:-.005em;
+    color:var(--text); margin-bottom:6px;
+  }
+  .mc-bar{
+    width:100%; background:var(--lime); border-radius:6px 6px 0 0;
+    box-shadow:inset 0 -2px 0 rgba(0,0,0,.06);
+  }
+  .mc-bar-col.emphasis .mc-bar{ background:var(--lime); box-shadow:inset 0 -2px 0 rgba(0,0,0,.08); }
+  .mc-bar-col.emphasis .mc-bar-val{ font-weight:900; color:var(--lime); }
+  .mc-bar-col.muted .mc-bar{ background:var(--border-hi); opacity:.7; }
+  .mc-bar-col.muted .mc-bar-val{ color:var(--text-muted); font-weight:700; }
+  .mc-bar-yr{
+    position:absolute; bottom:-26px; left:0; right:0; text-align:center;
+    font-family:var(--mono); font-size:13px; color:var(--text-dim);
+  }
+  .mc-bar-col.emphasis .mc-bar-yr{ color:var(--text); font-weight:600; }
+
+  /* MIDCOM data - donut chart (Panel B) */
+  .mc-donut-block{
+    display:grid; grid-template-columns:260px 1fr 260px; gap:36px;
+    align-items:center; margin:8px 0 0;
+  }
+  .mc-donut-wrap{ display:flex; align-items:center; justify-content:center; }
+  .mc-donut{ width:240px; height:240px; }
+  .mc-donut-legend ul{
+    list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:10px;
+  }
+  .mc-donut-legend li{
+    display:grid; grid-template-columns:14px 1fr auto; gap:10px; align-items:center;
+    font-size:14px; color:var(--text-dim); padding:4px 0;
+  }
+  .mc-donut-legend li .dot{
+    width:12px; height:12px; border-radius:3px;
+  }
+  .mc-donut-legend li.emphasis{ color:var(--text); font-weight:600; }
+  .mc-donut-legend li.emphasis span:last-child{ color:var(--lime); font-weight:800; font-family:var(--display); font-size:16px; }
+  .mc-donut-legend li span:last-child{ font-family:var(--mono); font-size:13px; }
+
+  /* MIDCOM data - big number callout */
+  .mc-callout-big{
+    background:var(--lime-tint-soft); border-left:3px solid var(--lime); border-radius:8px;
+    padding:24px 24px; display:flex; flex-direction:column; gap:10px;
+  }
+  .mc-callout-num{
+    font-family:var(--display); font-weight:900; font-size:64px; line-height:1;
+    letter-spacing:-.035em; color:var(--lime);
+  }
+  .mc-callout-sub{
+    font-size:14.5px; line-height:1.5; color:var(--text); margin:0;
+  }
+
+  /* MIDCOM data - horizontal bar chart (Panel C) */
+  .mc-hbar-chart{
+    display:flex; flex-direction:column; gap:18px; margin:8px 0 0;
+  }
+  .mc-hbar-row{
+    display:grid; grid-template-columns:240px 1fr 220px; gap:18px; align-items:center;
+    font-size:14px;
+  }
+  .mc-hbar-label{ color:var(--text-dim); font-weight:500; }
+  .mc-hbar-track{
+    height:18px; background:var(--surface-hi); border:1px solid var(--border);
+    border-radius:9px; overflow:hidden; position:relative;
+  }
+  .mc-hbar-fill{
+    height:100%; background:var(--border-hi); border-radius:9px 0 0 9px;
+    min-width:2px;
+  }
+  .mc-hbar-row.emphasis .mc-hbar-label{ color:var(--text); font-weight:700; }
+  .mc-hbar-row.emphasis .mc-hbar-fill{ background:var(--lime); }
+  .mc-hbar-val{
+    font-family:var(--mono); font-size:13px; color:var(--text-dim); text-align:right;
+  }
+  .mc-hbar-row.emphasis .mc-hbar-val{ color:var(--lime); font-weight:700; font-size:14px; }
+  .mc-hbar-with-callout{
+    display:grid; grid-template-columns:1fr 280px; gap:32px; align-items:flex-start;
+  }
+
+  /* MIDCOM data - section closer */
+  .mc-closer{
+    margin:64px 0 0; padding:24px 0; border-top:1px solid var(--border);
+    font-family:var(--display); font-style:italic; font-size:20px; line-height:1.5;
+    color:var(--text-dim); text-align:center;
+  }
+
+  /* Three Futures - multi-line forecast chart */
+  .tf-chart{
+    width:100%; margin:8px 0 0; background:var(--surface); border:1px solid var(--border);
+    border-radius:12px; padding:24px 18px 16px;
+  }
+  .tf-chart svg{ width:100%; height:auto; display:block; }
+  .tf-line{ fill:none; stroke-linecap:round; stroke-linejoin:round; }
+  .tf-line-hist{ stroke:var(--text-muted); stroke-width:2.5; }
+  .tf-line-status{ stroke:var(--border-hi); stroke-width:2.5; stroke-dasharray:6 6; }
+  .tf-line-basic{ stroke:var(--lime); stroke-width:2.5; }
+  .tf-line-enhanced{ stroke:var(--lime); stroke-width:4; filter: drop-shadow(0 0 6px var(--lime-glow)); }
+  .tf-dot{ fill:#FFFFFF; stroke-width:2; }
+  .tf-dot-hist{ stroke:var(--text-muted); }
+  .tf-dot-status{ stroke:var(--border-hi); }
+  .tf-dot-basic{ stroke:var(--lime); }
+  .tf-dot-enhanced{ stroke:var(--lime); fill:var(--lime); }
+  .tf-grid line{ stroke:var(--border); stroke-width:1; stroke-dasharray:3 4; }
+  .tf-axis-label{ font-family:var(--mono); font-size:12px; fill:var(--text-muted); }
+  .tf-forecast-marker line{ stroke:var(--text-muted); stroke-width:1; stroke-dasharray:3 4; }
+  .tf-forecast-marker text{ font-family:var(--mono); font-size:11px; fill:var(--text-muted); letter-spacing:.04em; }
+  .tf-end-label{ font-family:var(--display); font-weight:800; font-size:14px; }
+  .tf-end-label.basic{ fill:var(--lime); }
+  .tf-end-label.enhanced{ fill:var(--lime); font-size:16px; font-weight:900; }
+  .tf-end-label.status{ fill:var(--border-hi); }
+  .tf-legend{
+    display:flex; flex-wrap:wrap; gap:18px; margin:16px 0 0; padding:0;
+    font-family:var(--mono); font-size:12px; color:var(--text-dim);
+  }
+  .tf-legend-item{ display:inline-flex; align-items:center; gap:8px; }
+  .tf-legend-swatch{ width:24px; height:3px; border-radius:2px; }
+  .tf-legend-swatch.hist{ background:var(--text-muted); }
+  .tf-legend-swatch.status{
+    background: repeating-linear-gradient(to right, var(--border-hi) 0 4px, transparent 4px 8px);
+    height:3px;
+  }
+  .tf-legend-swatch.basic{ background:var(--lime); }
+  .tf-legend-swatch.enhanced{ background:var(--lime); height:5px; }
+
+  /* Three Futures - scenario tiles */
+  .tf-tiles{
+    display:grid; grid-template-columns:repeat(3, 1fr); gap:16px; margin:36px 0 0;
+  }
+  .tf-tile{
+    padding:24px 22px; border:1px solid var(--border); border-radius:10px;
+    background:var(--surface); display:flex; flex-direction:column; gap:10px;
+  }
+  .tf-tile-label{
+    font-family:var(--mono); font-size:11px; letter-spacing:.08em; text-transform:uppercase;
+    color:var(--text-muted); font-weight:500;
+  }
+  .tf-tile-headline{
+    font-family:var(--display); font-weight:900; font-size:36px; line-height:1;
+    letter-spacing:-.025em; color:var(--text);
+  }
+  .tf-tile-uplift{
+    font-family:var(--mono); font-size:13px; color:var(--text-dim);
+  }
+  .tf-tile-uplift strong{ color:var(--text); font-weight:700; }
+  .tf-tile-body{
+    font-size:14px; line-height:1.5; color:var(--text-dim); margin:6px 0 0;
+  }
+  .tf-tile.status{ opacity:.85; }
+  .tf-tile.status .tf-tile-headline{ color:var(--text-muted); }
+  .tf-tile.basic{ border-color:var(--lime); }
+  .tf-tile.basic .tf-tile-label{ color:var(--lime); font-weight:600; }
+  .tf-tile.basic .tf-tile-headline{ color:var(--lime); }
+  .tf-tile.basic .tf-tile-uplift strong{ color:var(--lime); }
+  .tf-tile.enhanced{
+    border-color:var(--lime); background:var(--lime-tint-soft); border-width:2px;
+  }
+  .tf-tile.enhanced .tf-tile-label{ color:var(--lime); font-weight:700; }
+  .tf-tile.enhanced .tf-tile-headline{ color:var(--lime); font-size:42px; }
+  .tf-tile.enhanced .tf-tile-uplift strong{ color:var(--lime); font-weight:800; }
+
+  /* Three Futures - bottom callouts strip */
+  .tf-callouts{
+    display:grid; grid-template-columns:repeat(3, 1fr); gap:16px; margin:36px 0 0;
+    padding:32px 28px; background:var(--lime-tint-soft); border-left:3px solid var(--lime);
+    border-radius:8px;
+  }
+  .tf-callout{
+    display:flex; flex-direction:column; gap:8px; text-align:left;
+  }
+  .tf-callout-num{
+    font-family:var(--display); font-weight:900; font-size:34px; line-height:1;
+    letter-spacing:-.025em; color:var(--lime);
+  }
+  .tf-callout-sub{
+    font-size:13.5px; line-height:1.45; color:var(--text);
+  }
+
+  /* Three Futures - footnote */
+  .tf-footnote{
+    margin:24px 0 0; font-size:13px; line-height:1.55; color:var(--text-muted);
+    font-style:italic; max-width:880px;
+  }
+
+  /* Their 18 mo / Our 6-7 - parallel timeline tracks */
+  .cmp-tracks{
+    margin:8px 0 0; display:flex; flex-direction:column; gap:32px;
+  }
+  .cmp-track{
+    display:flex; flex-direction:column; gap:10px;
+  }
+  .cmp-track-label{
+    display:flex; align-items:baseline; justify-content:space-between; gap:16px;
+  }
+  .cmp-track-label-l{
+    font-family:var(--mono); font-size:13px; letter-spacing:.08em; text-transform:uppercase;
+    color:var(--text-muted); font-weight:600;
+  }
+  .cmp-track-label-r{
+    font-family:var(--display); font-weight:800; font-size:18px; color:var(--text);
+  }
+  .cmp-track.ours .cmp-track-label-l{ color:var(--lime); }
+  .cmp-track.ours .cmp-track-label-r{ color:var(--lime); }
+  .cmp-track-bar{
+    display:flex; height:54px; border-radius:8px; overflow:hidden;
+    background:var(--surface-hi); border:1px solid var(--border);
+  }
+  .cmp-track.ours .cmp-track-bar{
+    width:33.3%; border-color:var(--lime);
+  }
+  .cmp-seg{
+    display:flex; align-items:center; justify-content:center;
+    font-family:var(--display); font-weight:700; font-size:13px;
+    color:var(--text); border-right:1px solid var(--border);
+    padding:0 10px; text-align:center; line-height:1.2;
+    background:var(--surface-hi);
+  }
+  .cmp-seg:last-child{ border-right:0; }
+  .cmp-track.theirs .cmp-seg{
+    color:var(--text-muted);
+  }
+  .cmp-track.ours .cmp-seg{
+    background:var(--lime); color:#FFFFFF; border-right-color:rgba(255,255,255,.3);
+    font-size:11px; padding:0 6px;
+  }
+  .cmp-track.ours .cmp-seg:last-child{ border-right:0; }
+  .cmp-axis{
+    display:flex; justify-content:space-between;
+    font-family:var(--mono); font-size:11px; color:var(--text-muted); padding:2px 0;
+  }
+  .cmp-axis span{ font-weight:500; }
+  .cmp-vs{
+    text-align:center; font-family:var(--mono); font-size:13px;
+    color:var(--text-muted); letter-spacing:.1em; text-transform:uppercase;
+    padding:8px 0; font-weight:600;
+  }
+
+  /* Their 18 mo - mapping table */
+  .cmp-table{
+    width:100%; margin:48px 0 0; border-collapse:collapse;
+    border:1px solid var(--border); border-radius:10px; overflow:hidden;
+    background:var(--surface);
+  }
+  .cmp-table th, .cmp-table td{
+    padding:14px 18px; text-align:left; vertical-align:top;
+    font-size:14px; line-height:1.45;
+  }
+  .cmp-table th{
+    background:var(--surface-hi); font-family:var(--mono); font-size:12px;
+    letter-spacing:.06em; text-transform:uppercase; color:var(--text-muted); font-weight:600;
+    border-bottom:1px solid var(--border);
+  }
+  .cmp-table th:last-child{ color:var(--lime); }
+  .cmp-table td{ border-bottom:1px solid var(--border); color:var(--text-dim); }
+  .cmp-table tr:last-child td{ border-bottom:0; }
+  .cmp-table td:last-child{ color:var(--text); font-weight:500; }
+
+  /* Section closer (italic single line) */
+  .cmp-closer{
+    margin:48px 0 0; padding:24px 0 0; border-top:1px solid var(--border);
+    font-family:var(--display); font-style:italic; font-size:20px; line-height:1.5;
+    color:var(--text-dim); text-align:center;
+  }
+
+  /* MIDCOM data + Three Futures + cmp - responsive */
+  @media (max-width:1100px){
+    .mc-donut-block{ grid-template-columns:1fr; gap:24px; text-align:center; }
+    .mc-donut-wrap{ justify-content:center; }
+    .mc-hbar-with-callout{ grid-template-columns:1fr; }
+    .tf-tiles{ grid-template-columns:1fr; }
+    .tf-callouts{ grid-template-columns:1fr; gap:24px; }
+    .cmp-track.ours .cmp-track-bar{ width:50%; }
+  }
+  @media (max-width:700px){
+    .mc-bar-chart{ height:280px; }
+    .mc-bar-val{ font-size:12px; }
+    .mc-hbar-row{ grid-template-columns:1fr; gap:6px; }
+    .mc-hbar-val{ text-align:left; }
+    .tf-tile-headline{ font-size:30px; }
+    .tf-tile.enhanced .tf-tile-headline{ font-size:34px; }
+    .cmp-table th, .cmp-table td{ padding:10px 12px; font-size:13px; }
+    .cmp-track-bar{ height:44px; }
+    .cmp-track.ours .cmp-track-bar{ width:55%; }
+  }
 </style>
 </head>
 <body>
@@ -1911,8 +2237,155 @@
   </div>
 </section>
 
-<!-- SCENE 3 - THE PLATFORM -->
-<section class="scene reveal" data-screen-label="03 The Platform">
+<!-- SCENE 3 - SIX YEARS OF GROWTH -->
+<section class="scene reveal" data-screen-label="03 Six Years of Growth">
+  <div class="scene-inner">
+    <div class="eyebrow">MIDCOM&rsquo;S OWN NUMBERS</div>
+    <h2 class="h-section">Six years of growth.<br/><span class="lime">Ready to compound.</span></h2>
+    <p class="lead" style="margin-bottom:48px">MIDCOM consumables revenue climbed from <strong>$0.50M</strong> in 2020 to <strong>$1.13M</strong> in 2024, totaling <strong>$5.42M</strong> across 5,060 transactions. A modest 8.4% pullback in 2025 marks the moment to evolve how MIDCOM customers buy, while the foundation is still strong.</p>
+
+    <div class="mc-bar-chart" aria-label="Total consumable revenue by year, 2020 to 2025">
+      <div class="mc-bar-yaxis">
+        <span>$1.2M</span>
+        <span>$1.0M</span>
+        <span>$0.8M</span>
+        <span>$0.6M</span>
+        <span>$0.4M</span>
+        <span>$0.2M</span>
+        <span>$0.0M</span>
+      </div>
+      <div class="mc-bar-plot">
+        <div class="mc-bars">
+          <div class="mc-bar-col">
+            <div class="mc-bar-val">$0.50M</div>
+            <div class="mc-bar" style="height:41.8%"></div>
+            <div class="mc-bar-yr">2020</div>
+          </div>
+          <div class="mc-bar-col">
+            <div class="mc-bar-val">$0.82M</div>
+            <div class="mc-bar" style="height:68.1%"></div>
+            <div class="mc-bar-yr">2021</div>
+          </div>
+          <div class="mc-bar-col">
+            <div class="mc-bar-val">$0.86M</div>
+            <div class="mc-bar" style="height:71.5%"></div>
+            <div class="mc-bar-yr">2022</div>
+          </div>
+          <div class="mc-bar-col">
+            <div class="mc-bar-val">$1.09M</div>
+            <div class="mc-bar" style="height:90.8%"></div>
+            <div class="mc-bar-yr">2023</div>
+          </div>
+          <div class="mc-bar-col emphasis">
+            <div class="mc-bar-val">$1.13M</div>
+            <div class="mc-bar" style="height:94.2%"></div>
+            <div class="mc-bar-yr">2024</div>
+          </div>
+          <div class="mc-bar-col muted">
+            <div class="mc-bar-val">$1.03M</div>
+            <div class="mc-bar" style="height:85.9%"></div>
+            <div class="mc-bar-yr">2025</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p class="mc-source">Source: MIDCOM internal sales analysis, May 2026.</p>
+  </div>
+</section>
+
+<!-- SCENE 4 - REPEAT REVENUE ALL MANUAL -->
+<section class="scene reveal" data-screen-label="04 Repeat Revenue All Manual">
+  <div class="scene-inner">
+    <div class="eyebrow">WHERE THE DOLLARS COME FROM</div>
+    <h2 class="h-section">Most revenue is repeat.<br/><span class="lime">All revenue is manual.</span></h2>
+    <p class="lead" style="margin-bottom:48px"><strong>85.5%</strong> of MIDCOM consumables revenue comes from Existing Contract Customers and Repeat Customers. Today, every dollar of that <strong>$4.95M</strong> moves through rep outreach. A self-serve portal turns this into self-service.</p>
+
+    <div class="mc-donut-block">
+      <div class="mc-donut-wrap">
+        <svg viewBox="0 0 200 200" class="mc-donut" aria-label="Revenue distribution by lead source">
+          <g transform="translate(100 100)">
+            <circle r="64" fill="none" stroke="var(--lime)" stroke-width="32"
+                    stroke-dasharray="232.03 9999" transform="rotate(-90)"/>
+            <circle r="64" fill="none" stroke="var(--lime-dim)" stroke-width="32"
+                    stroke-dasharray="111.79 9999" transform="rotate(117.72)"/>
+            <circle r="64" fill="none" stroke="var(--border-hi)" stroke-width="32"
+                    stroke-dasharray="22.92 9999" transform="rotate(217.80)"/>
+            <circle r="64" fill="none" stroke="var(--text-muted)" stroke-width="32"
+                    stroke-dasharray="17.69 9999" transform="rotate(238.32)"/>
+            <circle r="64" fill="none" stroke="var(--border)" stroke-width="32"
+                    stroke-dasharray="10.86 9999" transform="rotate(254.16)"/>
+            <circle r="64" fill="none" stroke="var(--border-hi)" stroke-width="32"
+                    stroke-dasharray="6.84 9999" transform="rotate(263.88)" opacity="0.6"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="mc-donut-legend">
+        <ul>
+          <li class="emphasis"><span class="dot" style="background:var(--lime)"></span><span>Existing Contract Customer</span><span>57.7%</span></li>
+          <li class="emphasis"><span class="dot" style="background:var(--lime-dim)"></span><span>Repeat Customer</span><span>27.8%</span></li>
+          <li><span class="dot" style="background:var(--border-hi)"></span><span>Inside Service Call (consum &amp; parts)</span><span>5.7%</span></li>
+          <li><span class="dot" style="background:var(--text-muted)"></span><span>Hardware Sale Upsell</span><span>4.4%</span></li>
+          <li><span class="dot" style="background:var(--border)"></span><span>New Customer</span><span>2.7%</span></li>
+          <li><span class="dot" style="background:var(--border-hi); opacity:.6"></span><span>Other (combined)</span><span>1.7%</span></li>
+        </ul>
+      </div>
+
+      <div class="mc-callout-big">
+        <div class="mc-callout-num">85.5%</div>
+        <div class="mc-callout-sub">Of consumables revenue runs through repeat and contract customers. Today, every dollar gated by a phone call.</div>
+      </div>
+    </div>
+
+    <p class="mc-source">Source: MIDCOM internal sales analysis, May 2026.</p>
+  </div>
+</section>
+
+<!-- SCENE 5 - LOST TO FRICTION -->
+<section class="scene reveal" data-screen-label="05 Lost to Friction">
+  <div class="scene-inner">
+    <div class="eyebrow">WHY MIDCOM LOSES</div>
+    <h2 class="h-section">Not losing on price.<br/><span class="lime">Losing on friction.</span></h2>
+    <p class="lead" style="margin-bottom:48px">Of <strong>2,152 lost consumables opportunities</strong>, only <strong>1.1%</strong> lost to price and <strong>0.7%</strong> to competitors. The other <strong>97.7%</strong> are tagged &ldquo;Other,&rdquo; meaning the customer couldn&rsquo;t complete the buy. That isn&rsquo;t a sales problem. It&rsquo;s a friction problem. The portal exists to remove it.</p>
+
+    <div class="mc-hbar-with-callout">
+      <div class="mc-hbar-chart" aria-label="Loss reasons for consumables opportunities">
+        <div class="mc-hbar-row emphasis">
+          <span class="mc-hbar-label">Other / unspecified friction</span>
+          <div class="mc-hbar-track"><div class="mc-hbar-fill" style="width:97.7%"></div></div>
+          <span class="mc-hbar-val">97.7% &middot; 2,102 deals</span>
+        </div>
+        <div class="mc-hbar-row">
+          <span class="mc-hbar-label">Price too high</span>
+          <div class="mc-hbar-track"><div class="mc-hbar-fill" style="width:1.1%"></div></div>
+          <span class="mc-hbar-val">1.1% &middot; 24 deals</span>
+        </div>
+        <div class="mc-hbar-row">
+          <span class="mc-hbar-label">Using another vendor</span>
+          <div class="mc-hbar-track"><div class="mc-hbar-fill" style="width:0.7%"></div></div>
+          <span class="mc-hbar-val">0.7% &middot; 15 deals</span>
+        </div>
+        <div class="mc-hbar-row">
+          <span class="mc-hbar-label">Other operational reasons</span>
+          <div class="mc-hbar-track"><div class="mc-hbar-fill" style="width:0.5%"></div></div>
+          <span class="mc-hbar-val">0.5% &middot; 11 deals</span>
+        </div>
+      </div>
+
+      <div class="mc-callout-big">
+        <div class="mc-callout-num">30%</div>
+        <div class="mc-callout-sub">Loss rate. 2,152 of 7,240 consumables opportunities lost. Almost all to friction, almost none to price or competitors.</div>
+      </div>
+    </div>
+
+    <p class="mc-closer"><em>MIDCOM&rsquo;s data answers &ldquo;why now?&rdquo; before we answer &ldquo;how?&rdquo;</em></p>
+    <p class="mc-source">Source: MIDCOM internal sales analysis, May 2026.</p>
+  </div>
+</section>
+
+<!-- SCENE 6 - THE PLATFORM -->
+<section class="scene reveal" data-screen-label="06 The Platform">
   <div class="scene-inner">
 
     <div class="eyebrow">THE PLATFORM BEHIND THE BUILD</div>
@@ -1969,8 +2442,8 @@
   </div>
 </section>
 
-<!-- SCENE 4 - B2B CAPABILITIES -->
-<section class="scene reveal" data-screen-label="04 B2B Capabilities">
+<!-- SCENE 7 - B2B CAPABILITIES -->
+<section class="scene reveal" data-screen-label="07 B2B Capabilities">
   <div class="scene-inner">
 
     <div class="eyebrow">SHOPIFY PLUS FOR B2B</div>
@@ -2055,8 +2528,8 @@
   </div>
 </section>
 
-<!-- SCENE 5 - SYSTEM -->
-<section class="scene reveal" data-screen-label="05 System">
+<!-- SCENE 8 - SYSTEM -->
+<section class="scene reveal" data-screen-label="08 System">
   <div class="scene-inner">
     <div class="eyebrow">THE SYSTEM</div>
     <h2 class="h-section">One platform.<br/>Every workflow.</h2>
@@ -2116,8 +2589,8 @@
   </div>
 </section>
 
-<!-- SCENE 6 - BROWSER -->
-<section class="scene reveal" data-screen-label="06 Customer Experience">
+<!-- SCENE 9 - BROWSER -->
+<section class="scene reveal" data-screen-label="09 Customer Experience">
   <div class="scene-inner">
     <div class="eyebrow">THE CUSTOMER EXPERIENCE</div>
     <h2 class="h-section">Branded as MIDCOM.<br/><span class="lime">Behaves like MIDCOM.</span></h2>
@@ -2194,8 +2667,8 @@
   </div>
 </section>
 
-<!-- SCENE 7 - TIERED PRICING -->
-<section class="scene reveal" data-screen-label="07 Tiered Pricing">
+<!-- SCENE 10 - TIERED PRICING -->
+<section class="scene reveal" data-screen-label="10 Tiered Pricing">
   <div class="scene-inner">
     <div class="eyebrow">TIERED PRICING ENGINE</div>
     <h2 class="h-section">Pricing that<br/><span class="lime">knows your customer.</span></h2>
@@ -2280,8 +2753,8 @@
   </div>
 </section>
 
-<!-- SCENE 8 - WORKFLOW PIN -->
-<section class="pin-shell" id="pinShell" data-screen-label="08 Sales Workflow">
+<!-- SCENE 11 - WORKFLOW PIN -->
+<section class="pin-shell" id="pinShell" data-screen-label="11 Sales Workflow">
   <div class="pin-stage">
     <div class="pin-head">
       <div class="eyebrow">SALES WORKFLOW</div>
@@ -2319,8 +2792,8 @@
   </div>
 </section>
 
-<!-- SCENE 9 - SCANSOURCE -->
-<section class="scene reveal" data-screen-label="09 ScanSource">
+<!-- SCENE 12 - SCANSOURCE -->
+<section class="scene reveal" data-screen-label="12 ScanSource">
   <div class="scene-inner">
     <div class="eyebrow">SCANSOURCE INTEGRATION</div>
     <h2 class="h-section">Live catalog.<br/><span class="lime">Protected margins.</span></h2>
@@ -2369,8 +2842,8 @@
   </div>
 </section>
 
-<!-- SCENE 10 - DASHBOARD -->
-<section class="scene reveal" data-screen-label="10 Margin Dashboard">
+<!-- SCENE 13 - DASHBOARD -->
+<section class="scene reveal" data-screen-label="13 Margin Dashboard">
   <div class="scene-inner">
     <div class="eyebrow-row">
       <div class="eyebrow">SMART FULFILLMENT ROUTING</div>
@@ -2443,8 +2916,8 @@
   </div>
 </section>
 
-<!-- SCENE 11 - NETSUITE -->
-<section class="scene reveal" data-screen-label="11 NetSuite">
+<!-- SCENE 14 - NETSUITE -->
+<section class="scene reveal" data-screen-label="14 NetSuite">
   <div class="scene-inner">
     <div class="eyebrow">NETSUITE INTEGRATION</div>
     <h2 class="h-section">Clean data,<br/><span class="lime">on your terms.</span></h2>
@@ -2514,8 +2987,8 @@
   </div>
 </section>
 
-<!-- SCENE 12 - AI DIVIDER -->
-<section class="scene ai-divider" data-screen-label="12 AI Divider">
+<!-- SCENE 15 - AI DIVIDER -->
+<section class="scene ai-divider" data-screen-label="15 AI Divider">
   <div class="grid-bg hot" style="position:absolute;inset:0;z-index:0" aria-hidden="true"></div>
   <div class="scene-inner" style="position:relative;z-index:1">
     <h2 class="ai-glyph">AI.</h2>
@@ -2523,8 +2996,8 @@
   </div>
 </section>
 
-<!-- SCENE 13 - SIDEKICK -->
-<section class="scene reveal" data-screen-label="13 Sidekick">
+<!-- SCENE 16 - SIDEKICK -->
+<section class="scene reveal" data-screen-label="16 Sidekick">
   <div class="scene-inner">
     <div class="eyebrow">SHOPIFY SIDEKICK</div>
     <h2 class="h-section">Your <span class="lime">AI co-founder.</span></h2>
@@ -2578,8 +3051,8 @@
   </div>
 </section>
 
-<!-- SCENE 14 - AGENTIC -->
-<section class="scene reveal" data-screen-label="14 Agentic Commerce">
+<!-- SCENE 17 - AGENTIC -->
+<section class="scene reveal" data-screen-label="17 Agentic Commerce">
   <div class="scene-inner">
     <div class="eyebrow">AGENTIC COMMERCE + SHOPIFY MCP</div>
 
@@ -2648,8 +3121,8 @@
   </div>
 </section>
 
-<!-- SCENE 15 - BENTO -->
-<section class="scene reveal" data-screen-label="15 AI Bento">
+<!-- SCENE 18 - BENTO -->
+<section class="scene reveal" data-screen-label="18 AI Bento">
   <div class="scene-inner">
     <div class="eyebrow">TAILORED FOR MIDCOM</div>
     <h2 class="h-section">Six ways AI<br/><span class="lime">pays for itself.</span></h2>
@@ -2707,15 +3180,153 @@
         <div class="bd">Plain-English commands run reports, build flows, tag customers, and edit the storefront. Every staff member, every day.</div>
         <div class="bx-foot bx-foot-build">
           <div class="bx-foot-tag">INCLUDED IN YOUR BUILD · SHOPIFY NATIVE</div>
-          <div class="bx-foot-list">Setup · permissions · prompt library · recorded training · 30-day support</div>
+          <div class="bx-foot-list">Setup · permissions · prompt library · recorded training · 90-day support</div>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- SCENE 16 - WHY IT-GEEKS (moved from after Hero) -->
-<section class="scene reveal" data-screen-label="16 Why IT-Geeks">
+<!-- SCENE 19 - THREE FUTURES -->
+<section class="scene reveal" data-screen-label="19 Three Futures">
+  <div class="scene-inner">
+    <div class="eyebrow">MIDCOM&rsquo;S DATA, MODELED</div>
+    <h2 class="h-section">Three futures.<br/><span class="lime">MIDCOM&rsquo;s data, modeled.</span></h2>
+    <p class="lead" style="margin-bottom:48px">Eric&rsquo;s team modeled three forward scenarios for the consumables business through 2030. The numbers below come directly from MIDCOM&rsquo;s own analysis. We&rsquo;ve overlaid how each scenario maps to the IT-Geeks delivery.</p>
+
+    <div class="tf-chart">
+      <svg viewBox="0 0 1100 500" preserveAspectRatio="xMidYMid meet" aria-label="Historical revenue 2020 to 2025 with three forward scenarios through 2030">
+        <!-- Y-axis gridlines and labels -->
+        <g class="tf-grid">
+          <line x1="80" y1="440" x2="1060" y2="440"/>
+          <line x1="80" y1="363" x2="1060" y2="363"/>
+          <line x1="80" y1="286" x2="1060" y2="286"/>
+          <line x1="80" y1="210" x2="1060" y2="210"/>
+          <line x1="80" y1="133" x2="1060" y2="133"/>
+          <line x1="80" y1="56"  x2="1060" y2="56"/>
+        </g>
+        <g class="tf-axis-label">
+          <text x="72" y="444" text-anchor="end">$0.0M</text>
+          <text x="72" y="367" text-anchor="end">$0.5M</text>
+          <text x="72" y="290" text-anchor="end">$1.0M</text>
+          <text x="72" y="214" text-anchor="end">$1.5M</text>
+          <text x="72" y="137" text-anchor="end">$2.0M</text>
+          <text x="72" y="60"  text-anchor="end">$2.5M</text>
+        </g>
+
+        <!-- X-axis year labels -->
+        <g class="tf-axis-label">
+          <text x="80"   y="470" text-anchor="middle">2020</text>
+          <text x="272"  y="470" text-anchor="middle">2022</text>
+          <text x="464"  y="470" text-anchor="middle">2024</text>
+          <text x="656"  y="470" text-anchor="middle">2026</text>
+          <text x="848"  y="470" text-anchor="middle">2028</text>
+          <text x="1040" y="470" text-anchor="middle">2030</text>
+        </g>
+
+        <!-- Forecast divider -->
+        <g class="tf-forecast-marker">
+          <line x1="560" y1="40" x2="560" y2="440"/>
+          <text x="568" y="50">Forecast &rarr;</text>
+        </g>
+
+        <!-- Lines (drawn in order; Enhanced last so it sits on top) -->
+        <polyline class="tf-line tf-line-status"   points="560,281 656,274 752,265 848,257 944,248 1040,237"/>
+        <polyline class="tf-line tf-line-basic"    points="560,281 656,263 752,242 848,217 944,191 1040,160"/>
+        <polyline class="tf-line tf-line-enhanced" points="560,281 656,249 752,212 848,166 944,111 1040,46"/>
+        <polyline class="tf-line tf-line-hist"     points="80,363 176,314 272,308 368,272 464,267 560,281"/>
+
+        <!-- Dots: Historical -->
+        <g>
+          <circle class="tf-dot tf-dot-hist" cx="80"  cy="363" r="4"/>
+          <circle class="tf-dot tf-dot-hist" cx="176" cy="314" r="4"/>
+          <circle class="tf-dot tf-dot-hist" cx="272" cy="308" r="4"/>
+          <circle class="tf-dot tf-dot-hist" cx="368" cy="272" r="4"/>
+          <circle class="tf-dot tf-dot-hist" cx="464" cy="267" r="4"/>
+          <circle class="tf-dot tf-dot-hist" cx="560" cy="281" r="4"/>
+        </g>
+        <!-- Dots: Status Quo -->
+        <g>
+          <circle class="tf-dot tf-dot-status" cx="656"  cy="274" r="4"/>
+          <circle class="tf-dot tf-dot-status" cx="752"  cy="265" r="4"/>
+          <circle class="tf-dot tf-dot-status" cx="848"  cy="257" r="4"/>
+          <circle class="tf-dot tf-dot-status" cx="944"  cy="248" r="4"/>
+          <circle class="tf-dot tf-dot-status" cx="1040" cy="237" r="4"/>
+        </g>
+        <!-- Dots: Basic -->
+        <g>
+          <circle class="tf-dot tf-dot-basic" cx="656"  cy="263" r="4"/>
+          <circle class="tf-dot tf-dot-basic" cx="752"  cy="242" r="4"/>
+          <circle class="tf-dot tf-dot-basic" cx="848"  cy="217" r="4"/>
+          <circle class="tf-dot tf-dot-basic" cx="944"  cy="191" r="4"/>
+          <circle class="tf-dot tf-dot-basic" cx="1040" cy="160" r="4"/>
+        </g>
+        <!-- Dots: Enhanced (larger, filled) -->
+        <g>
+          <circle class="tf-dot tf-dot-enhanced" cx="656"  cy="249" r="5"/>
+          <circle class="tf-dot tf-dot-enhanced" cx="752"  cy="212" r="5"/>
+          <circle class="tf-dot tf-dot-enhanced" cx="848"  cy="166" r="5"/>
+          <circle class="tf-dot tf-dot-enhanced" cx="944"  cy="111" r="5"/>
+          <circle class="tf-dot tf-dot-enhanced" cx="1040" cy="46"  r="6"/>
+        </g>
+
+        <!-- End-of-line value labels -->
+        <text class="tf-end-label status"   x="1050" y="232">$1.32M</text>
+        <text class="tf-end-label basic"    x="1050" y="155">$1.82M</text>
+        <text class="tf-end-label enhanced" x="1050" y="40">$2.56M</text>
+      </svg>
+
+      <div class="tf-legend">
+        <span class="tf-legend-item"><span class="tf-legend-swatch hist"></span>Historical (2020&ndash;2025)</span>
+        <span class="tf-legend-item"><span class="tf-legend-swatch status"></span>Status Quo (~5% CAGR)</span>
+        <span class="tf-legend-item"><span class="tf-legend-swatch basic"></span>E-commerce Basic (~12% CAGR)</span>
+        <span class="tf-legend-item"><span class="tf-legend-swatch enhanced"></span>E-commerce Enhanced (~20% CAGR)</span>
+      </div>
+    </div>
+
+    <div class="tf-tiles">
+      <div class="tf-tile status">
+        <div class="tf-tile-label">If nothing changes</div>
+        <div class="tf-tile-headline">$1.32M</div>
+        <div class="tf-tile-uplift">2030 revenue &middot; 5-year total <strong>$5.98M</strong></div>
+        <p class="tf-tile-body">Rep-driven sales only. Repeat orders stay manual. Capacity constraints cap new-customer growth.</p>
+      </div>
+      <div class="tf-tile basic">
+        <div class="tf-tile-label">Phase 1 delivered</div>
+        <div class="tf-tile-headline">$1.82M</div>
+        <div class="tf-tile-uplift">5-year uplift vs Status Quo: <strong>+$1.35M</strong></div>
+        <p class="tf-tile-body">Self-serve reorder portal live. Order history and catalog online. Email and SMS reorder reminders automated.</p>
+      </div>
+      <div class="tf-tile enhanced">
+        <div class="tf-tile-label">Full roadmap (Phase 1 + 2 + 3)</div>
+        <div class="tf-tile-headline">$2.56M</div>
+        <div class="tf-tile-uplift">5-year uplift vs Status Quo: <strong>+$3.22M</strong></div>
+        <p class="tf-tile-body">AI-driven recommendations. Mobile-first checkout. Live inventory and transparent pricing. Integrated contract renewal.</p>
+      </div>
+    </div>
+
+    <div class="tf-callouts">
+      <div class="tf-callout">
+        <div class="tf-callout-num">+$1.35M</div>
+        <div class="tf-callout-sub">5-year uplift on Phase 1 alone.</div>
+      </div>
+      <div class="tf-callout">
+        <div class="tf-callout-num">+$3.22M</div>
+        <div class="tf-callout-sub">5-year uplift on the full roadmap.</div>
+      </div>
+      <div class="tf-callout">
+        <div class="tf-callout-num">Year 1 payback</div>
+        <div class="tf-callout-sub">On consumables alone. Before parts, printers, scanners, or mobile carts.</div>
+      </div>
+    </div>
+
+    <p class="tf-footnote">Modeled on consumables only, MIDCOM&rsquo;s largest product category and the first segment Eric&rsquo;s team analyzed. Equivalent modeling for parts, printers, barcode scanners, and mobile carts is in progress. The numbers above represent the floor, not the ceiling.</p>
+    <p class="mc-source">Source: MIDCOM internal forecast, May 2026.</p>
+  </div>
+</section>
+
+<!-- SCENE 20 - WHY IT-GEEKS (moved from after Hero) -->
+<section class="scene reveal" data-screen-label="20 Why IT-Geeks">
   <div class="scene-inner">
     <div class="eyebrow">WHY IT-GEEKS</div>
     <h2 class="h-section">A partner who has<br/>built this before.</h2>
@@ -2746,8 +3357,8 @@
   </div>
 </section>
 
-<!-- SCENE 17 - HOW WE DELIVER -->
-<section class="scene reveal" data-screen-label="17 How We Deliver">
+<!-- SCENE 21 - HOW WE DELIVER -->
+<section class="scene reveal" data-screen-label="21 How We Deliver">
   <div class="scene-inner">
 
     <div class="eyebrow">HOW WE DELIVER</div>
@@ -2802,7 +3413,7 @@
         <ul class="pm-bullets">
           <li>Coordinated go-live (no surprises, no weekend scrambles)</li>
           <li>Recorded training for your team</li>
-          <li>30 days of post-launch support included</li>
+          <li>90 days of post-launch support included</li>
         </ul>
       </div>
     </div>
@@ -2847,8 +3458,8 @@
   </div>
 </section>
 
-<!-- SCENE 18 - ROADMAP -->
-<section class="scene reveal" data-screen-label="18 Roadmap">
+<!-- SCENE 22 - ROADMAP -->
+<section class="scene reveal" data-screen-label="22 Roadmap">
   <div class="scene-inner">
     <div class="eyebrow">THE ROADMAP</div>
     <h2 class="h-section">The Roadmap,<br/><span class="lime">in three phases.</span></h2>
@@ -2988,6 +3599,7 @@
             <span class="rd-tile-name">Foundation &amp; Retention</span>
             <span class="rd-tile-meta">~3&ndash;4 months &middot; 23 items &middot; 5 work-streams</span>
             <span class="rd-tile-goal">Stop losing repeat revenue, deepen retention, and put every backend integration in place from day one.</span>
+            <span class="rd-badge rd-badge-basic">Unlocks the E-commerce Basic scenario &middot; +$1.35M over 5 years</span>
           </span>
           <span class="rd-tile-chev" aria-hidden="true">&darr;</span>
         </div>
@@ -3269,6 +3881,7 @@
             <span class="rd-tile-name">Service &amp; Expansion</span>
             <span class="rd-tile-meta">~2 months &middot; 9 items &middot; 2 work-streams</span>
             <span class="rd-tile-goal">Connect service to commerce in one ecosystem, and lift revenue per customer through guided expansion.</span>
+            <span class="rd-badge rd-badge-mid">Compounds value through service and catalog expansion</span>
           </span>
           <span class="rd-tile-chev" aria-hidden="true">&darr;</span>
         </div>
@@ -3391,6 +4004,7 @@
             <span class="rd-tile-name">Enterprise &amp; Moat</span>
             <span class="rd-tile-meta">~1&ndash;2 months &middot; 5 items</span>
             <span class="rd-tile-goal">Become the easiest, most institutionally aligned partner large MIDCOM customers can buy from.</span>
+            <span class="rd-badge rd-badge-enhanced">Unlocks the E-commerce Enhanced scenario &middot; +$3.22M over 5 years</span>
           </span>
           <span class="rd-tile-chev" aria-hidden="true">&darr;</span>
         </div>
