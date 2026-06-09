@@ -382,6 +382,61 @@
     .sys-node:hover{transform:translateY(-2px)}
   }
 
+  /* ───────── SCENE 10 CUSTOMER DASHBOARDS ───────── */
+  .cd-screen{
+    margin-top:28px;
+    border:1px solid var(--border);
+    border-radius:14px;
+    overflow:hidden;
+    background:#fafaf9;
+    box-shadow:0 18px 44px -26px rgba(21,17,10,0.4);
+  }
+  .cd-topbar{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    padding:16px 24px;background:#0A0A0B;color:#FAFAFA;
+  }
+  .cd-brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:900;letter-spacing:.02em;font-size:18px}
+  .cd-brand-sq{width:16px;height:16px;background:var(--lime);border-radius:3px;display:inline-block}
+  .cd-acct-pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--lime);color:var(--lime);padding:6px 12px;border-radius:999px;font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+  .cd-acct-dot{width:6px;height:6px;background:var(--lime);border-radius:50%}
+
+  .cd-body{padding:28px 28px 30px}
+  .cd-greet{margin-bottom:22px}
+  .cd-hello{font-family:var(--display);font-weight:900;font-size:26px;letter-spacing:-.02em;color:#0A0A0B}
+  .cd-sub{font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:#6B6B72;margin-top:5px}
+
+  .cd-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:14px}
+  .cd-stat{background:#fff;border:1px solid #ebebe8;border-radius:10px;padding:18px 20px}
+  .cd-stat-eb{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#6B6B72}
+  .cd-stat-num{font-family:var(--display);font-weight:900;font-size:40px;line-height:1;letter-spacing:-.02em;color:var(--lime);margin-top:8px}
+  .cd-stat-sub{font-size:13px;color:#6B6B72;margin-top:8px}
+
+  .cd-cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .cd-panel{background:#fff;border:1px solid #ebebe8;border-radius:10px;padding:18px 20px}
+  .cd-panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+  .cd-panel-head > span:first-child{font-family:var(--display);font-weight:800;font-size:16px;color:#0A0A0B}
+  .cd-link{font-family:var(--mono);font-size:12px;letter-spacing:.04em;color:var(--lime);text-transform:uppercase}
+
+  .cd-ord{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid #f0efe9}
+  .cd-ord:first-of-type{border-top:none}
+  .cd-ord-id{font-family:var(--mono);font-size:13px;color:#0A0A0B;font-weight:600}
+  .cd-ord-item{font-size:13px;color:#6B6B72;margin-top:2px}
+
+  .cd-tag{font-family:var(--mono);font-size:11px;letter-spacing:.05em;text-transform:uppercase;padding:3px 9px;border-radius:999px;border:1px solid #ebebe8;color:#6B6B72;background:#fafaf9;white-space:nowrap}
+  .cd-tag.ok{color:var(--lime);border-color:var(--lime);background:var(--lime-tint-soft)}
+
+  .cd-returns{display:flex;flex-direction:column}
+  .cd-pill-self{display:inline-flex;align-items:center;font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--lime);border:1px solid var(--lime);background:var(--lime-tint-soft);padding:3px 10px;border-radius:999px;white-space:nowrap}
+  .cd-returns-note{font-size:13.5px;line-height:1.45;color:#6B6B72;margin:0 0 14px}
+  .cd-return-btn{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;font-family:var(--display);font-weight:700;font-size:14px;color:#fff;background:var(--lime);border:none;border-radius:8px;padding:10px 16px;margin-bottom:6px;cursor:pointer}
+  .cd-return-btn svg{width:16px;height:16px}
+  .cd-ret-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid #f0efe9;font-size:13px;color:#0A0A0B}
+
+  @media (max-width:900px){
+    .cd-stats{grid-template-columns:1fr}
+    .cd-cols{grid-template-columns:1fr}
+  }
+
   /* ───────── SCENE 5 BROWSER ───────── */
   .browser{
     border:1px solid var(--border);
@@ -2756,8 +2811,70 @@
   </div>
 </section>
 
-<!-- SCENE 10 - BROWSER -->
-<section class="scene reveal" data-screen-label="10 Customer Experience">
+<!-- SCENE 10 - CUSTOMER DASHBOARDS -->
+<section class="scene reveal" data-screen-label="10 Customer Dashboards">
+  <div class="scene-inner">
+    <div class="eyebrow">THE BUYER&rsquo;S HOME SCREEN</div>
+    <h2 class="h-section">Every buyer logs in<br/><span class="lime">to their own dashboard.</span></h2>
+    <p class="section-lede">No phone call to check an order, no email to start a return. Each buyer lands on a personal home screen scoped to their account and their pricing &mdash; open quotes, recent orders, action items, and self-serve returns, all in one place.</p>
+
+    <div class="cd-screen">
+      <div class="cd-topbar">
+        <div class="cd-brand"><span class="cd-brand-sq"></span> MIDCOM Buyer Portal</div>
+        <div class="cd-acct-pill"><span class="cd-acct-dot"></span> Acme Networks Inc. &middot; Tier 1</div>
+      </div>
+      <div class="cd-body">
+        <div class="cd-greet">
+          <div class="cd-hello">Welcome back, Sarah</div>
+          <div class="cd-sub">PROCUREMENT &middot; 4 SEATS ON THIS ACCOUNT</div>
+        </div>
+
+        <div class="cd-stats">
+          <div class="cd-stat">
+            <div class="cd-stat-eb">Open quotes</div>
+            <div class="cd-stat-num">3</div>
+            <div class="cd-stat-sub">2 expiring within 7 days</div>
+          </div>
+          <div class="cd-stat">
+            <div class="cd-stat-eb">Recent orders</div>
+            <div class="cd-stat-num">12</div>
+            <div class="cd-stat-sub">Across the last 90 days</div>
+          </div>
+          <div class="cd-stat">
+            <div class="cd-stat-eb">Action items</div>
+            <div class="cd-stat-num">2</div>
+            <div class="cd-stat-sub">1 approval &middot; 1 invoice due</div>
+          </div>
+        </div>
+
+        <div class="cd-cols">
+          <div class="cd-panel">
+            <div class="cd-panel-head"><span>Recent orders</span><span class="cd-link">View all</span></div>
+            <div class="cd-ord"><div><div class="cd-ord-id">#10428</div><div class="cd-ord-item">Zebra ZT411 &middot; qty 4</div></div><span class="cd-tag ok">Delivered</span></div>
+            <div class="cd-ord"><div><div class="cd-ord-id">#10391</div><div class="cd-ord-item">Cisco Catalyst 9200 &middot; qty 2</div></div><span class="cd-tag ok">Shipped</span></div>
+            <div class="cd-ord"><div><div class="cd-ord-id">#10377</div><div class="cd-ord-item">Honeywell labels &middot; qty 40</div></div><span class="cd-tag">Processing</span></div>
+          </div>
+
+          <div class="cd-panel cd-returns">
+            <div class="cd-panel-head"><span>Return orders</span><span class="cd-pill-self">Self-serve</span></div>
+            <p class="cd-returns-note">Start a return without calling a rep &mdash; pick the order, choose the items, and print the RMA label in under a minute.</p>
+            <button class="cd-return-btn" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-1"/></svg>
+              Start a return
+            </button>
+            <div class="cd-ret-row"><span>#10428 &middot; 1 item</span><span class="cd-tag ok">Approved</span></div>
+            <div class="cd-ret-row"><span>#10362 &middot; RMA label sent</span><span class="cd-tag">In transit</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p class="sys-foot">From first login to a self-serve return &mdash; the everyday no longer needs a rep.</p>
+  </div>
+</section>
+
+<!-- SCENE 11 - BROWSER -->
+<section class="scene reveal" data-screen-label="11 Customer Experience">
   <div class="scene-inner">
     <div class="eyebrow">THE CUSTOMER EXPERIENCE</div>
     <h2 class="h-section">Branded as MIDCOM.<br/><span class="lime">Behaves like MIDCOM.</span></h2>
@@ -2834,8 +2951,8 @@
   </div>
 </section>
 
-<!-- SCENE 11 - TIERED PRICING -->
-<section class="scene reveal" data-screen-label="11 Tiered Pricing">
+<!-- SCENE 12 - TIERED PRICING -->
+<section class="scene reveal" data-screen-label="12 Tiered Pricing">
   <div class="scene-inner">
     <div class="eyebrow">TIERED PRICING ENGINE</div>
     <h2 class="h-section">Pricing that<br/><span class="lime">knows your customer.</span></h2>
@@ -2920,8 +3037,8 @@
   </div>
 </section>
 
-<!-- SCENE 12 - WORKFLOW PIN -->
-<section class="pin-shell" id="pinShell" data-screen-label="12 Sales Workflow">
+<!-- SCENE 13 - WORKFLOW PIN -->
+<section class="pin-shell" id="pinShell" data-screen-label="13 Sales Workflow">
   <div class="pin-stage">
     <div class="pin-head">
       <div class="eyebrow">SALES WORKFLOW</div>
@@ -2959,8 +3076,8 @@
   </div>
 </section>
 
-<!-- SCENE 13 - SCANSOURCE -->
-<section class="scene reveal" data-screen-label="13 ScanSource">
+<!-- SCENE 14 - SCANSOURCE -->
+<section class="scene reveal" data-screen-label="14 ScanSource">
   <div class="scene-inner">
     <div class="eyebrow">SCANSOURCE INTEGRATION</div>
     <h2 class="h-section">Live catalog.<br/><span class="lime">Protected margins.</span></h2>
@@ -3009,8 +3126,8 @@
   </div>
 </section>
 
-<!-- SCENE 14 - DASHBOARD -->
-<section class="scene reveal" data-screen-label="14 Margin Dashboard">
+<!-- SCENE 15 - DASHBOARD -->
+<section class="scene reveal" data-screen-label="15 Margin Dashboard">
   <div class="scene-inner">
     <div class="eyebrow-row">
       <div class="eyebrow">SMART FULFILLMENT ROUTING</div>
@@ -3083,8 +3200,8 @@
   </div>
 </section>
 
-<!-- SCENE 15 - NETSUITE -->
-<section class="scene reveal" data-screen-label="15 NetSuite">
+<!-- SCENE 16 - NETSUITE -->
+<section class="scene reveal" data-screen-label="16 NetSuite">
   <div class="scene-inner">
     <div class="eyebrow">NETSUITE INTEGRATION</div>
     <h2 class="h-section">Clean data,<br/><span class="lime">on your terms.</span></h2>
@@ -3154,8 +3271,8 @@
   </div>
 </section>
 
-<!-- SCENE 16 - THREE FUTURES -->
-<section class="scene reveal" data-screen-label="16 Three Futures">
+<!-- SCENE 17 - THREE FUTURES -->
+<section class="scene reveal" data-screen-label="17 Three Futures">
   <div class="scene-inner">
     <div class="eyebrow">MIDCOM&rsquo;S DATA, MODELED</div>
     <h2 class="h-section">Three futures.<br/><span class="lime">MIDCOM&rsquo;s data, modeled.</span></h2>
@@ -3292,8 +3409,8 @@
   </div>
 </section>
 
-<!-- SCENE 17 - WHY IT-GEEKS (moved from after Hero) -->
-<section class="scene reveal" data-screen-label="17 Why IT-Geeks">
+<!-- SCENE 18 - WHY IT-GEEKS (moved from after Hero) -->
+<section class="scene reveal" data-screen-label="18 Why IT-Geeks">
   <div class="scene-inner">
     <div class="eyebrow">WHY IT-GEEKS</div>
     <h2 class="h-section">A partner who has<br/>built this before.</h2>
@@ -3324,8 +3441,8 @@
   </div>
 </section>
 
-<!-- SCENE 18 - HOW WE DELIVER -->
-<section class="scene reveal" data-screen-label="18 How We Deliver">
+<!-- SCENE 19 - HOW WE DELIVER -->
+<section class="scene reveal" data-screen-label="19 How We Deliver">
   <div class="scene-inner">
 
     <div class="eyebrow">HOW WE DELIVER</div>
@@ -3425,8 +3542,8 @@
   </div>
 </section>
 
-<!-- SCENE 19 - ROADMAP -->
-<section class="scene reveal" data-screen-label="19 Roadmap" style="padding-bottom:0">
+<!-- SCENE 20 - ROADMAP -->
+<section class="scene reveal" data-screen-label="20 Roadmap" style="padding-bottom:0">
   <div class="scene-inner">
     <div class="eyebrow">THE ROADMAP</div>
     <h2 class="h-section">The Roadmap,<br/><span class="lime">in three phases.</span></h2>
@@ -3557,8 +3674,8 @@
   </div>
 </section>
 
-<!-- SCENE 20 - PHASE DETAIL -->
-<section class="scene reveal" data-screen-label="20 Phase Detail" style="padding-top:0">
+<!-- SCENE 21 - PHASE DETAIL -->
+<section class="scene reveal" data-screen-label="21 Phase Detail" style="padding-top:0">
   <div class="scene-inner">
     <div class="rd-section-divider"><span>Detailed scope per phase: scroll to explore</span></div>
 
@@ -3609,10 +3726,10 @@
                     <div class="mk-row"><span>Open quotes</span><span class="mk-num">3</span></div>
                     <div class="mk-row"><span>Recent orders</span><span class="mk-num">12</span></div>
                     <div class="mk-row"><span>Action items</span><span class="mk-num">2</span></div>
-                    <div class="mk-row"><span>Auto-replenish</span><span class="mk-pill on">On</span></div>
+                    <div class="mk-row"><span>Return orders</span><span class="mk-pill on">Self-serve</span></div>
                   </div></div>
                   <div class="rd-item-name">Customer dashboards</div>
-                  <p class="rd-item-desc">Each buyer lands on a personal home screen: open quotes, recent orders, action items, replenishment status.</p>
+                  <p class="rd-item-desc">Each buyer lands on a personal home screen: open quotes, recent orders, action items, self-serve returns.</p>
                 </div>
                 <div class="rd-item">
                   <div class="rd-item-mockup"><div class="mk mk-shield">
@@ -4051,8 +4168,8 @@
   </div>
 </section>
 
-<!-- SCENE 21 - AI DIVIDER -->
-<section class="scene ai-divider" data-screen-label="21 AI Divider">
+<!-- SCENE 22 - AI DIVIDER -->
+<section class="scene ai-divider" data-screen-label="22 AI Divider">
   <div class="grid-bg hot" style="position:absolute;inset:0;z-index:0" aria-hidden="true"></div>
   <div class="scene-inner" style="position:relative;z-index:1">
     <h2 class="ai-glyph">AI.</h2>
@@ -4060,8 +4177,8 @@
   </div>
 </section>
 
-<!-- SCENE 22 - SIDEKICK -->
-<section class="scene reveal" data-screen-label="22 Sidekick">
+<!-- SCENE 23 - SIDEKICK -->
+<section class="scene reveal" data-screen-label="23 Sidekick">
   <div class="scene-inner">
     <div class="eyebrow">SHOPIFY SIDEKICK</div>
     <h2 class="h-section">Your <span class="lime">AI co-founder.</span></h2>
@@ -4115,8 +4232,8 @@
   </div>
 </section>
 
-<!-- SCENE 23 - AGENTIC -->
-<section class="scene reveal" data-screen-label="23 Agentic Commerce">
+<!-- SCENE 24 - AGENTIC -->
+<section class="scene reveal" data-screen-label="24 Agentic Commerce">
   <div class="scene-inner">
     <div class="eyebrow">AGENTIC COMMERCE + SHOPIFY MCP</div>
 
@@ -4185,8 +4302,8 @@
   </div>
 </section>
 
-<!-- SCENE 24 - BENTO -->
-<section class="scene reveal" data-screen-label="24 AI Bento">
+<!-- SCENE 25 - BENTO -->
+<section class="scene reveal" data-screen-label="25 AI Bento">
   <div class="scene-inner">
     <div class="eyebrow">TAILORED FOR MIDCOM</div>
     <h2 class="h-section">Five ways AI<br/><span class="lime">pays for itself.</span></h2>
