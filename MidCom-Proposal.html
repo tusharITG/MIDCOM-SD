@@ -1061,16 +1061,16 @@
   .bx .bd{color:var(--text-dim);font-size:17px;line-height:1.5}
   .bx .ic{align-self:flex-end;color:var(--text-muted)}
 
-  .bx.b1{grid-column: span 4; grid-row: span 2}
-  .bx.b2{grid-column: span 2; grid-row: span 2}
-  .bx.b3,.bx.b4,.bx.b5{grid-column: span 2}
-  .bx.b6{grid-column: span 6}
+  .bx.b1{grid-column: span 4}
+  .bx.b2{grid-column: span 2}
+  .bx.b3,.bx.b4{grid-column: span 3}
+  .bx.b5{grid-column: span 6}
 
   .bx.b1 .bt{font-size:35px}
 
   @media(max-width:1000px){
     .bento{grid-template-columns:1fr 1fr}
-    .bx.b1,.bx.b2,.bx.b3,.bx.b4,.bx.b5,.bx.b6{grid-column:span 2;grid-row:auto}
+    .bx.b1,.bx.b2,.bx.b3,.bx.b4,.bx.b5{grid-column:span 2;grid-row:auto}
   }
 
   /* ───────── SCENE 15 ROADMAP ───────── */
@@ -1192,6 +1192,113 @@
     font-size: 18px;
     line-height: 1.5;
     margin: 0 0 64px 0;
+  }
+
+  /* ───────── SCENE 6 FOCUS ───────── */
+  .focus-cols{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    grid-template-rows:repeat(7,auto);
+    column-gap:16px;
+    margin-top:8px;
+  }
+  .focus-col{
+    grid-row:1 / span 7;
+    display:grid;
+    grid-template-rows:subgrid;
+    border:1px solid var(--border);
+    border-radius:12px;
+    background:var(--surface);
+    overflow:hidden;
+  }
+  .focus-col-today{ grid-column:1; }
+  .focus-col-tomorrow{
+    grid-column:2;
+    background:var(--surface-hi);
+    border-left:4px solid var(--lime);
+  }
+  .focus-col-eb{
+    font-family:var(--mono);
+    font-size:12px;
+    font-weight:600;
+    text-transform:uppercase;
+    letter-spacing:1.5px;
+    color:var(--text-muted);
+    padding:22px 26px 16px;
+  }
+  .focus-col-tomorrow .focus-col-eb{ color:var(--lime); }
+  .focus-row{
+    display:flex;
+    align-items:center;
+    font-size:14.5px;
+    line-height:1.45;
+    color:var(--text-muted);
+    padding:15px 26px;
+    border-top:1px solid var(--border);
+  }
+  .focus-col-tomorrow .focus-row{ color:var(--text); }
+
+  .focus-trip{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:16px;
+    margin-top:40px;
+  }
+  .focus-trip-card{
+    border:1px solid var(--border);
+    background:var(--surface);
+    border-radius:12px;
+    padding:32px 28px;
+  }
+  .focus-trip-num{
+    font-family:var(--display);
+    font-weight:900;
+    color:var(--lime);
+    font-size:clamp(40px,4.4vw,60px);
+    letter-spacing:-0.01em;
+    line-height:1.02;
+  }
+  .focus-trip-body{
+    font-size:13.5px;
+    color:var(--text-muted);
+    line-height:1.4;
+    margin-top:16px;
+  }
+
+  .focus-transition{
+    font-style:italic;
+    text-align:center;
+    color:var(--text);
+    max-width:720px;
+    margin:48px auto 0;
+    font-size:clamp(18px,1.6vw,21px);
+    line-height:1.55;
+  }
+
+  .focus-closer{
+    margin-top:40px;
+    background:var(--surface-hi);
+    border:1px solid var(--border);
+    border-left:4px solid var(--lime);
+    border-radius:12px;
+    padding:36px 44px;
+  }
+  .focus-closer-q{
+    margin:0;
+    font-style:italic;
+    color:var(--text);
+    font-size:clamp(21px,2vw,24px);
+    line-height:1.5;
+  }
+
+  @media(max-width:900px){
+    .focus-trip{ grid-template-columns:1fr; }
+  }
+  @media(max-width:820px){
+    .focus-cols{ grid-template-columns:1fr; grid-template-rows:none; row-gap:16px; }
+    .focus-col{ grid-row:auto; grid-column:auto; display:block; grid-template-rows:none; }
+    .focus-col-eb{ padding:20px 22px 14px; }
+    .focus-row{ padding:14px 22px; }
   }
 
   /* How We Deliver - phase timeline */
@@ -2384,8 +2491,61 @@
   </div>
 </section>
 
-<!-- SCENE 6 - THE PLATFORM -->
-<section class="scene reveal" data-screen-label="06 The Platform">
+<!-- SCENE 6 - FOCUS -->
+<section class="scene reveal" data-screen-label="06 Focus">
+  <div class="scene-inner">
+
+    <div class="eyebrow">WHERE THE TEAM&rsquo;S FOCUS SITS TODAY</div>
+    <h2 class="h-section">The work that fills the day.<br/><span class="lime">The work that builds the company.</span></h2>
+    <p class="section-lede">Every reorder, every quote, every distributor lookup is a person&rsquo;s hour. Those hours are MIDCOM&rsquo;s most finite resource. Today, almost all of them go to transactions.</p>
+
+    <div class="focus-cols">
+      <div class="focus-col focus-col-today">
+        <div class="focus-col-eb">TODAY &middot; WHERE THE HOURS GO</div>
+        <div class="focus-row">Rebuilding the same quote for the same customer who reordered last month</div>
+        <div class="focus-row">Looking up ScanSource pricing to make sure margin&rsquo;s still there</div>
+        <div class="focus-row">Manually entering paid orders into NetSuite line by line</div>
+        <div class="focus-row">Phone tag with customers checking order status</div>
+        <div class="focus-row">Comparing distributor prices for a single order</div>
+        <div class="focus-row">Sending checkout links and onboarding paperwork</div>
+      </div>
+      <div class="focus-col focus-col-tomorrow">
+        <div class="focus-col-eb">TOMORROW &middot; WHERE THE HOURS COULD GO</div>
+        <div class="focus-row">Strategic account expansion &mdash; going wider in existing customers</div>
+        <div class="focus-row">New customer acquisition &mdash; the 2.7% segment that should be 20%+</div>
+        <div class="focus-row">Field service intelligence &mdash; using equipment data to upsell</div>
+        <div class="focus-row">Negotiating contract renewals before they expire</div>
+        <div class="focus-row">Closing the deals their pipeline never had time for</div>
+        <div class="focus-row">Building the relationships that compound revenue</div>
+      </div>
+    </div>
+
+    <div class="focus-trip">
+      <div class="focus-trip-card">
+        <div class="focus-trip-num">85.5%</div>
+        <div class="focus-trip-body">of revenue moves through one phone call at a time</div>
+      </div>
+      <div class="focus-trip-card">
+        <div class="focus-trip-num">2,102 deals</div>
+        <div class="focus-trip-body">lost in 2025 to &ldquo;couldn&rsquo;t get to it&rdquo; friction</div>
+      </div>
+      <div class="focus-trip-card">
+        <div class="focus-trip-num">5% vs 20%</div>
+        <div class="focus-trip-body">the CAGR difference between rep-driven and self-serve growth &mdash; per MIDCOM&rsquo;s own forecast</div>
+      </div>
+    </div>
+
+    <p class="focus-transition">The build that follows isn&rsquo;t about replacing your team. It&rsquo;s about giving them back the hours that today disappear into transactions &mdash; so the work that actually grows MIDCOM gets done.</p>
+
+    <div class="focus-closer">
+      <p class="focus-closer-q">&ldquo;Every system in this proposal exists to take a task off someone&rsquo;s plate. The question isn&rsquo;t whether the platform can do it. The question is what your team will do with the time they get back.&rdquo;</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- SCENE 7 - THE PLATFORM -->
+<section class="scene reveal" data-screen-label="07 The Platform">
   <div class="scene-inner">
 
     <div class="eyebrow">THE PLATFORM BEHIND THE BUILD</div>
@@ -2442,8 +2602,8 @@
   </div>
 </section>
 
-<!-- SCENE 7 - B2B CAPABILITIES -->
-<section class="scene reveal" data-screen-label="07 B2B Capabilities">
+<!-- SCENE 8 - B2B CAPABILITIES -->
+<section class="scene reveal" data-screen-label="08 B2B Capabilities">
   <div class="scene-inner">
 
     <div class="eyebrow">SHOPIFY PLUS FOR B2B</div>
@@ -2528,8 +2688,8 @@
   </div>
 </section>
 
-<!-- SCENE 8 - SYSTEM -->
-<section class="scene reveal" data-screen-label="08 System">
+<!-- SCENE 9 - SYSTEM -->
+<section class="scene reveal" data-screen-label="09 System">
   <div class="scene-inner">
     <div class="eyebrow">THE SYSTEM</div>
     <h2 class="h-section">One platform.<br/>Every workflow.</h2>
@@ -2589,8 +2749,8 @@
   </div>
 </section>
 
-<!-- SCENE 9 - BROWSER -->
-<section class="scene reveal" data-screen-label="09 Customer Experience">
+<!-- SCENE 10 - BROWSER -->
+<section class="scene reveal" data-screen-label="10 Customer Experience">
   <div class="scene-inner">
     <div class="eyebrow">THE CUSTOMER EXPERIENCE</div>
     <h2 class="h-section">Branded as MIDCOM.<br/><span class="lime">Behaves like MIDCOM.</span></h2>
@@ -2667,8 +2827,8 @@
   </div>
 </section>
 
-<!-- SCENE 10 - TIERED PRICING -->
-<section class="scene reveal" data-screen-label="10 Tiered Pricing">
+<!-- SCENE 11 - TIERED PRICING -->
+<section class="scene reveal" data-screen-label="11 Tiered Pricing">
   <div class="scene-inner">
     <div class="eyebrow">TIERED PRICING ENGINE</div>
     <h2 class="h-section">Pricing that<br/><span class="lime">knows your customer.</span></h2>
@@ -2753,8 +2913,8 @@
   </div>
 </section>
 
-<!-- SCENE 11 - WORKFLOW PIN -->
-<section class="pin-shell" id="pinShell" data-screen-label="11 Sales Workflow">
+<!-- SCENE 12 - WORKFLOW PIN -->
+<section class="pin-shell" id="pinShell" data-screen-label="12 Sales Workflow">
   <div class="pin-stage">
     <div class="pin-head">
       <div class="eyebrow">SALES WORKFLOW</div>
@@ -2792,8 +2952,8 @@
   </div>
 </section>
 
-<!-- SCENE 12 - SCANSOURCE -->
-<section class="scene reveal" data-screen-label="12 ScanSource">
+<!-- SCENE 13 - SCANSOURCE -->
+<section class="scene reveal" data-screen-label="13 ScanSource">
   <div class="scene-inner">
     <div class="eyebrow">SCANSOURCE INTEGRATION</div>
     <h2 class="h-section">Live catalog.<br/><span class="lime">Protected margins.</span></h2>
@@ -2842,8 +3002,8 @@
   </div>
 </section>
 
-<!-- SCENE 13 - DASHBOARD -->
-<section class="scene reveal" data-screen-label="13 Margin Dashboard">
+<!-- SCENE 14 - DASHBOARD -->
+<section class="scene reveal" data-screen-label="14 Margin Dashboard">
   <div class="scene-inner">
     <div class="eyebrow-row">
       <div class="eyebrow">SMART FULFILLMENT ROUTING</div>
@@ -2916,8 +3076,8 @@
   </div>
 </section>
 
-<!-- SCENE 14 - NETSUITE -->
-<section class="scene reveal" data-screen-label="14 NetSuite">
+<!-- SCENE 15 - NETSUITE -->
+<section class="scene reveal" data-screen-label="15 NetSuite">
   <div class="scene-inner">
     <div class="eyebrow">NETSUITE INTEGRATION</div>
     <h2 class="h-section">Clean data,<br/><span class="lime">on your terms.</span></h2>
@@ -2987,208 +3147,8 @@
   </div>
 </section>
 
-<!-- SCENE 15 - AI DIVIDER -->
-<section class="scene ai-divider" data-screen-label="15 AI Divider">
-  <div class="grid-bg hot" style="position:absolute;inset:0;z-index:0" aria-hidden="true"></div>
-  <div class="scene-inner" style="position:relative;z-index:1">
-    <h2 class="ai-glyph">AI.</h2>
-    <p class="ai-sub">NOT A FEATURE. THE FOUNDATION.</p>
-  </div>
-</section>
-
-<!-- SCENE 16 - SIDEKICK -->
-<section class="scene reveal" data-screen-label="16 Sidekick">
-  <div class="scene-inner">
-    <div class="eyebrow">SHOPIFY SIDEKICK</div>
-    <h2 class="h-section">Your <span class="lime">AI co-founder.</span></h2>
-    <p class="lead" style="margin-bottom:48px">Built into Shopify. Available to every staff member. Free on every plan.</p>
-
-    <div class="sk-grid">
-      <div class="sk-app" id="skApp">
-        <div class="sk-bar">
-          <div class="ttl"><span class="dot"></span> Sidekick</div>
-          <div class="mini">Online · Shopify Admin</div>
-        </div>
-        <div class="sk-body" id="skBody">
-          <div class="sk-msg user" data-idx="0">Show me top 5 products by margin this month.</div>
-          <div class="sk-msg ai" data-idx="1">Cisco Catalyst 9200 leads at $160 avg margin per unit. Want a full report?</div>
-          <div class="sk-msg user" data-idx="2">Tag all customers inactive for 60+ days.</div>
-          <div class="sk-msg ai" data-idx="3">Done. 47 customers tagged &lsquo;re-engage&rsquo;. Want an email campaign?</div>
-        </div>
-        <div class="sk-input">
-          <span>Ask Sidekick anything…</span>
-          <span class="send">↑</span>
-        </div>
-      </div>
-
-      <div class="sk-stack">
-        <div class="sk-stat-card">
-          <div class="v">30 sec</div>
-          <div class="l">BUILD A FLOW</div>
-          <div class="d">Describe the automation. Sidekick writes it.</div>
-        </div>
-        <div class="sk-stat-card">
-          <div class="v">Any</div>
-          <div class="l">DATA QUESTION</div>
-          <div class="d">Ask in plain English. Get answers instantly.</div>
-        </div>
-        <div class="sk-stat-card">
-          <div class="v">On-brand</div>
-          <div class="l">CONTENT</div>
-          <div class="d">Product descriptions, emails, SEO; your voice.</div>
-        </div>
-        <div class="sk-stat-card">
-          <div class="v">Live</div>
-          <div class="l">THEME EDITS</div>
-          <div class="d">Change colors, layout, copy by conversation.</div>
-        </div>
-      </div>
-    </div>
-
-    <div class="sk-bottom">
-      <strong>42%</strong> of Shopify merchants use AI features. <strong>50%</strong> of new Shopify Flows are built by Sidekick.
-    </div>
-  </div>
-</section>
-
-<!-- SCENE 17 - AGENTIC -->
-<section class="scene reveal" data-screen-label="17 Agentic Commerce">
-  <div class="scene-inner">
-    <div class="eyebrow">AGENTIC COMMERCE + SHOPIFY MCP</div>
-
-    <div class="ag-top">
-      <div>
-        <div class="ag-stat"><span data-count="11">0</span>×</div>
-        <div class="ag-stat-lbl">YEAR-OVER-YEAR GROWTH</div>
-      </div>
-      <div>
-        <h3 class="ag-h">in AI-attributed orders on Shopify.</h3>
-        <p class="ag-body">Shopify enabled Agentic Storefronts on 5.6 million stores. When buyers ask their AI assistant for enterprise networking equipment, your products can be discovered and purchased, automatically.</p>
-      </div>
-    </div>
-
-    <div class="ag-divider"></div>
-
-    <div class="hub-stage" id="hubStage">
-      <svg class="hub-svg" viewBox="0 0 1280 720" preserveAspectRatio="none" aria-hidden="true">
-        <g stroke="#15110A" stroke-width="1.8" stroke-dasharray="7 6" stroke-linecap="round" fill="none">
-          <path class="hub-line" d="M 640 305 L 640 167"/>
-          <path class="hub-line" d="M 520 326 L 293 263"/>
-          <path class="hub-line" d="M 760 326 L 987 263"/>
-          <path class="hub-line" d="M 554 415 L 340 553"/>
-          <path class="hub-line" d="M 726 415 L 940 553"/>
-        </g>
-        <g fill="#15110A">
-          <circle cx="640" cy="305" r="4"/><circle cx="640" cy="167" r="4"/>
-          <circle cx="520" cy="326" r="4"/><circle cx="293" cy="263" r="4"/>
-          <circle cx="760" cy="326" r="4"/><circle cx="987" cy="263" r="4"/>
-          <circle cx="554" cy="415" r="4"/><circle cx="340" cy="553" r="4"/>
-          <circle cx="726" cy="415" r="4"/><circle cx="940" cy="553" r="4"/>
-        </g>
-      </svg>
-
-      <div class="hub-node center" style="left:50%;top:50%">
-        <div class="nm">Your Shopify Store</div>
-        <div class="sb">COMMERCE HUB</div>
-      </div>
-      <div class="hub-node" style="left:50%;top:18%">
-        <div class="nm">ChatGPT</div>
-        <div class="sb">OpenAI</div>
-      </div>
-      <div class="hub-node" style="left:16%;top:33%">
-        <div class="nm">Gemini</div>
-        <div class="sb">Google</div>
-      </div>
-      <div class="hub-node" style="left:84%;top:33%">
-        <div class="nm">Copilot</div>
-        <div class="sb">Microsoft</div>
-      </div>
-      <div class="hub-node" style="left:22%;top:82%">
-        <div class="nm">Perplexity</div>
-        <div class="sb">Discovery</div>
-      </div>
-      <div class="hub-node" style="left:78%;top:82%">
-        <div class="nm">Claude</div>
-        <div class="sb">Anthropic</div>
-      </div>
-
-      <div class="mcp-badge" style="left:50%;top:32.8%">MCP</div>
-      <div class="mcp-badge" style="left:31.7%;top:40.8%">MCP</div>
-      <div class="mcp-badge" style="left:68.2%;top:40.8%">MCP</div>
-      <div class="mcp-badge" style="left:34.9%;top:67.2%">MCP</div>
-      <div class="mcp-badge" style="left:65.1%;top:67.2%">MCP</div>
-    </div>
-  </div>
-</section>
-
-<!-- SCENE 18 - BENTO -->
-<section class="scene reveal" data-screen-label="18 AI Bento">
-  <div class="scene-inner">
-    <div class="eyebrow">TAILORED FOR MIDCOM</div>
-    <h2 class="h-section">Six ways AI<br/><span class="lime">pays for itself.</span></h2>
-    <p class="lead" style="margin-bottom:36px">Five of these are part of your build: four are configurations of existing Shopify apps and native features that IT-Geeks selects and configures during Blueprint (no bespoke code) plus Sidekick, Shopify&rsquo;s native AI assistant. App subscriptions are paid by MIDCOM directly to the vendors. The sixth (Product Recs) is an App Store recommendation you can add later from a marketplace of 8,000+ apps.</p>
-
-    <div class="bento" style="margin-top:32px">
-      <div class="bx b1">
-        <div class="bn">01 · LARGE</div>
-        <div class="bt">Reorder Assistant</div>
-        <div class="bd">A Shopify reorder/replenishment app tuned for MIDCOM&rsquo;s order cadence; in-portal and email nudges based on purchase history. Predicts what customers will need before they ask.</div>
-        <div class="bx-foot bx-foot-build">
-          <div class="bx-foot-tag">INCLUDED IN YOUR BUILD · APP + NATIVE CONFIG</div>
-          <div class="bx-foot-list">Configured by IT-Geeks in Blueprint · app subscription paid by MIDCOM</div>
-        </div>
-      </div>
-      <div class="bx b2">
-        <div class="bn">02</div>
-        <div class="bt">Margin Guard</div>
-        <div class="bd">Shopify Flow + a margin-alert app flag orders where distributor prices have shifted; pre-fulfillment, before the order ships.</div>
-        <div class="bx-foot bx-foot-build">
-          <div class="bx-foot-tag">INCLUDED IN YOUR BUILD · APP + NATIVE CONFIG</div>
-          <div class="bx-foot-list">Flow automations · app subscription paid by MIDCOM</div>
-        </div>
-      </div>
-      <div class="bx b3">
-        <div class="bn">03</div>
-        <div class="bt">Product Recs</div>
-        <div class="bd">Cross-sell on cart pages tuned to each customer&rsquo;s tier and category.</div>
-        <div class="bx-foot bx-foot-app">
-          <div class="bx-foot-tag">APP STORE · NOT IN OUR BUILD SCOPE</div>
-          <div class="bx-foot-list">Example apps: Rebuy · Boost · LimeSpot</div>
-        </div>
-      </div>
-      <div class="bx b4">
-        <div class="bn">04</div>
-        <div class="bt">Customer Self-Service Chatbot</div>
-        <div class="bd">A Shopify-native or App Store AI chatbot for order status, catalog lookup, and account questions. 24/7, no rep required.</div>
-        <div class="bx-foot bx-foot-build">
-          <div class="bx-foot-tag">INCLUDED IN YOUR BUILD · APP + NATIVE CONFIG</div>
-          <div class="bx-foot-list">Selected &amp; configured in Blueprint · subscription paid by MIDCOM</div>
-        </div>
-      </div>
-      <div class="bx b5">
-        <div class="bn">05</div>
-        <div class="bt">Product Content Pipeline</div>
-        <div class="bd">Shopify Magic and supporting apps auto-draft descriptions, tags, and SEO copy for new ScanSource SKUs as they hit the feed.</div>
-        <div class="bx-foot bx-foot-build">
-          <div class="bx-foot-tag">INCLUDED IN YOUR BUILD · APP + NATIVE CONFIG</div>
-          <div class="bx-foot-list">Shopify Magic · supporting apps · subscription paid by MIDCOM</div>
-        </div>
-      </div>
-      <div class="bx b6">
-        <div class="bn">06 · DAILY OPS</div>
-        <div class="bt">Sidekick for Daily Ops</div>
-        <div class="bd">Plain-English commands run reports, build flows, tag customers, and edit the storefront. Every staff member, every day.</div>
-        <div class="bx-foot bx-foot-build">
-          <div class="bx-foot-tag">INCLUDED IN YOUR BUILD · SHOPIFY NATIVE</div>
-          <div class="bx-foot-list">Setup · permissions · prompt library · recorded training · 90-day support</div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- SCENE 19 - THREE FUTURES -->
-<section class="scene reveal" data-screen-label="19 Three Futures">
+<!-- SCENE 16 - THREE FUTURES -->
+<section class="scene reveal" data-screen-label="16 Three Futures">
   <div class="scene-inner">
     <div class="eyebrow">MIDCOM&rsquo;S DATA, MODELED</div>
     <h2 class="h-section">Three futures.<br/><span class="lime">MIDCOM&rsquo;s data, modeled.</span></h2>
@@ -3325,8 +3285,8 @@
   </div>
 </section>
 
-<!-- SCENE 20 - WHY IT-GEEKS (moved from after Hero) -->
-<section class="scene reveal" data-screen-label="20 Why IT-Geeks">
+<!-- SCENE 17 - WHY IT-GEEKS (moved from after Hero) -->
+<section class="scene reveal" data-screen-label="17 Why IT-Geeks">
   <div class="scene-inner">
     <div class="eyebrow">WHY IT-GEEKS</div>
     <h2 class="h-section">A partner who has<br/>built this before.</h2>
@@ -3357,8 +3317,8 @@
   </div>
 </section>
 
-<!-- SCENE 21 - HOW WE DELIVER -->
-<section class="scene reveal" data-screen-label="21 How We Deliver">
+<!-- SCENE 18 - HOW WE DELIVER -->
+<section class="scene reveal" data-screen-label="18 How We Deliver">
   <div class="scene-inner">
 
     <div class="eyebrow">HOW WE DELIVER</div>
@@ -3458,8 +3418,8 @@
   </div>
 </section>
 
-<!-- SCENE 22 - ROADMAP -->
-<section class="scene reveal" data-screen-label="22 Roadmap">
+<!-- SCENE 19 - ROADMAP -->
+<section class="scene reveal" data-screen-label="19 Roadmap" style="padding-bottom:0">
   <div class="scene-inner">
     <div class="eyebrow">THE ROADMAP</div>
     <h2 class="h-section">The Roadmap,<br/><span class="lime">in three phases.</span></h2>
@@ -3587,6 +3547,12 @@
       </div>
     </div>
 
+  </div>
+</section>
+
+<!-- SCENE 20 - PHASE DETAIL -->
+<section class="scene reveal" data-screen-label="20 Phase Detail" style="padding-top:0">
+  <div class="scene-inner">
     <div class="rd-section-divider"><span>Detailed scope per phase: scroll to explore</span></div>
 
     <div class="rd-stack" id="rdStack">
@@ -4074,6 +4040,197 @@
     <div class="card b2b-callout" style="margin-top:32px">
       <span class="b2b-callout-label">FIVE PHASES, FOCUSED INTO THREE</span>
       MIDCOM outlined this journey across five phases and well over a year. We&rsquo;ve consolidated it into three and compressed delivery to roughly six to seven months: every original capability still included, each phase a complete, shippable release that earns its keep before the next begins.
+    </div>
+  </div>
+</section>
+
+<!-- SCENE 21 - AI DIVIDER -->
+<section class="scene ai-divider" data-screen-label="21 AI Divider">
+  <div class="grid-bg hot" style="position:absolute;inset:0;z-index:0" aria-hidden="true"></div>
+  <div class="scene-inner" style="position:relative;z-index:1">
+    <h2 class="ai-glyph">AI.</h2>
+    <p class="ai-sub">NOT A FEATURE. THE FOUNDATION.</p>
+  </div>
+</section>
+
+<!-- SCENE 22 - SIDEKICK -->
+<section class="scene reveal" data-screen-label="22 Sidekick">
+  <div class="scene-inner">
+    <div class="eyebrow">SHOPIFY SIDEKICK</div>
+    <h2 class="h-section">Your <span class="lime">AI co-founder.</span></h2>
+    <p class="lead" style="margin-bottom:48px">Built into Shopify. Available to every staff member. Free on every plan.</p>
+
+    <div class="sk-grid">
+      <div class="sk-app" id="skApp">
+        <div class="sk-bar">
+          <div class="ttl"><span class="dot"></span> Sidekick</div>
+          <div class="mini">Online · Shopify Admin</div>
+        </div>
+        <div class="sk-body" id="skBody">
+          <div class="sk-msg user" data-idx="0">Show me top 5 products by margin this month.</div>
+          <div class="sk-msg ai" data-idx="1">Cisco Catalyst 9200 leads at $160 avg margin per unit. Want a full report?</div>
+          <div class="sk-msg user" data-idx="2">Tag all customers inactive for 60+ days.</div>
+          <div class="sk-msg ai" data-idx="3">Done. 47 customers tagged &lsquo;re-engage&rsquo;. Want an email campaign?</div>
+        </div>
+        <div class="sk-input">
+          <span>Ask Sidekick anything…</span>
+          <span class="send">↑</span>
+        </div>
+      </div>
+
+      <div class="sk-stack">
+        <div class="sk-stat-card">
+          <div class="v">30 sec</div>
+          <div class="l">BUILD A FLOW</div>
+          <div class="d">Describe the automation. Sidekick writes it.</div>
+        </div>
+        <div class="sk-stat-card">
+          <div class="v">Any</div>
+          <div class="l">DATA QUESTION</div>
+          <div class="d">Ask in plain English. Get answers instantly.</div>
+        </div>
+        <div class="sk-stat-card">
+          <div class="v">On-brand</div>
+          <div class="l">CONTENT</div>
+          <div class="d">Product descriptions, emails, SEO; your voice.</div>
+        </div>
+        <div class="sk-stat-card">
+          <div class="v">Live</div>
+          <div class="l">THEME EDITS</div>
+          <div class="d">Change colors, layout, copy by conversation.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sk-bottom">
+      <strong>42%</strong> of Shopify merchants use AI features. <strong>50%</strong> of new Shopify Flows are built by Sidekick.
+    </div>
+  </div>
+</section>
+
+<!-- SCENE 23 - AGENTIC -->
+<section class="scene reveal" data-screen-label="23 Agentic Commerce">
+  <div class="scene-inner">
+    <div class="eyebrow">AGENTIC COMMERCE + SHOPIFY MCP</div>
+
+    <div class="ag-top">
+      <div>
+        <div class="ag-stat"><span data-count="11">0</span>×</div>
+        <div class="ag-stat-lbl">YEAR-OVER-YEAR GROWTH</div>
+      </div>
+      <div>
+        <h3 class="ag-h">in AI-attributed orders on Shopify.</h3>
+        <p class="ag-body">Shopify enabled Agentic Storefronts on 5.6 million stores. When buyers ask their AI assistant for enterprise networking equipment, your products can be discovered and purchased, automatically.</p>
+      </div>
+    </div>
+
+    <div class="ag-divider"></div>
+
+    <div class="hub-stage" id="hubStage">
+      <svg class="hub-svg" viewBox="0 0 1280 720" preserveAspectRatio="none" aria-hidden="true">
+        <g stroke="#15110A" stroke-width="1.8" stroke-dasharray="7 6" stroke-linecap="round" fill="none">
+          <path class="hub-line" d="M 640 305 L 640 167"/>
+          <path class="hub-line" d="M 520 326 L 293 263"/>
+          <path class="hub-line" d="M 760 326 L 987 263"/>
+          <path class="hub-line" d="M 554 415 L 340 553"/>
+          <path class="hub-line" d="M 726 415 L 940 553"/>
+        </g>
+        <g fill="#15110A">
+          <circle cx="640" cy="305" r="4"/><circle cx="640" cy="167" r="4"/>
+          <circle cx="520" cy="326" r="4"/><circle cx="293" cy="263" r="4"/>
+          <circle cx="760" cy="326" r="4"/><circle cx="987" cy="263" r="4"/>
+          <circle cx="554" cy="415" r="4"/><circle cx="340" cy="553" r="4"/>
+          <circle cx="726" cy="415" r="4"/><circle cx="940" cy="553" r="4"/>
+        </g>
+      </svg>
+
+      <div class="hub-node center" style="left:50%;top:50%">
+        <div class="nm">Your Shopify Store</div>
+        <div class="sb">COMMERCE HUB</div>
+      </div>
+      <div class="hub-node" style="left:50%;top:18%">
+        <div class="nm">ChatGPT</div>
+        <div class="sb">OpenAI</div>
+      </div>
+      <div class="hub-node" style="left:16%;top:33%">
+        <div class="nm">Gemini</div>
+        <div class="sb">Google</div>
+      </div>
+      <div class="hub-node" style="left:84%;top:33%">
+        <div class="nm">Copilot</div>
+        <div class="sb">Microsoft</div>
+      </div>
+      <div class="hub-node" style="left:22%;top:82%">
+        <div class="nm">Perplexity</div>
+        <div class="sb">Discovery</div>
+      </div>
+      <div class="hub-node" style="left:78%;top:82%">
+        <div class="nm">Claude</div>
+        <div class="sb">Anthropic</div>
+      </div>
+
+      <div class="mcp-badge" style="left:50%;top:32.8%">MCP</div>
+      <div class="mcp-badge" style="left:31.7%;top:40.8%">MCP</div>
+      <div class="mcp-badge" style="left:68.2%;top:40.8%">MCP</div>
+      <div class="mcp-badge" style="left:34.9%;top:67.2%">MCP</div>
+      <div class="mcp-badge" style="left:65.1%;top:67.2%">MCP</div>
+    </div>
+  </div>
+</section>
+
+<!-- SCENE 24 - BENTO -->
+<section class="scene reveal" data-screen-label="24 AI Bento">
+  <div class="scene-inner">
+    <div class="eyebrow">TAILORED FOR MIDCOM</div>
+    <h2 class="h-section">Five ways AI<br/><span class="lime">pays for itself.</span></h2>
+    <p class="lead" style="margin-bottom:36px">Four of these are part of your build: three are configurations of existing Shopify apps and native features that IT-Geeks selects and configures during Blueprint (no bespoke code) plus Sidekick, Shopify&rsquo;s native AI assistant. App subscriptions are paid by MIDCOM directly to the vendors. The fifth (Product Recs) is an App Store recommendation you can add later from a marketplace of 8,000+ apps.</p>
+
+    <div class="bento" style="margin-top:32px">
+      <div class="bx b1">
+        <div class="bn">01 · LARGE</div>
+        <div class="bt">Reorder Assistant</div>
+        <div class="bd">A Shopify reorder/replenishment app tuned for MIDCOM&rsquo;s order cadence; in-portal and email nudges based on purchase history. Predicts what customers will need before they ask.</div>
+        <div class="bx-foot bx-foot-build">
+          <div class="bx-foot-tag">INCLUDED IN YOUR BUILD · APP + NATIVE CONFIG</div>
+          <div class="bx-foot-list">Configured by IT-Geeks in Blueprint · app subscription paid by MIDCOM</div>
+        </div>
+      </div>
+      <div class="bx b2">
+        <div class="bn">02</div>
+        <div class="bt">Product Recs</div>
+        <div class="bd">Cross-sell on cart pages tuned to each customer&rsquo;s tier and category.</div>
+        <div class="bx-foot bx-foot-app">
+          <div class="bx-foot-tag">APP STORE · NOT IN OUR BUILD SCOPE</div>
+          <div class="bx-foot-list">Example apps: Rebuy · Boost · LimeSpot</div>
+        </div>
+      </div>
+      <div class="bx b3">
+        <div class="bn">03</div>
+        <div class="bt">Customer Self-Service Chatbot</div>
+        <div class="bd">A Shopify-native or App Store AI chatbot for order status, catalog lookup, and account questions. 24/7, no rep required.</div>
+        <div class="bx-foot bx-foot-build">
+          <div class="bx-foot-tag">INCLUDED IN YOUR BUILD · APP + NATIVE CONFIG</div>
+          <div class="bx-foot-list">Selected &amp; configured in Blueprint · subscription paid by MIDCOM</div>
+        </div>
+      </div>
+      <div class="bx b4">
+        <div class="bn">04</div>
+        <div class="bt">Product Content Pipeline</div>
+        <div class="bd">Shopify Magic and supporting apps auto-draft descriptions, tags, and SEO copy for new ScanSource SKUs as they hit the feed.</div>
+        <div class="bx-foot bx-foot-build">
+          <div class="bx-foot-tag">INCLUDED IN YOUR BUILD · APP + NATIVE CONFIG</div>
+          <div class="bx-foot-list">Shopify Magic · supporting apps · subscription paid by MIDCOM</div>
+        </div>
+      </div>
+      <div class="bx b5">
+        <div class="bn">05 · DAILY OPS</div>
+        <div class="bt">Sidekick for Daily Ops</div>
+        <div class="bd">Plain-English commands run reports, build flows, tag customers, and edit the storefront. Every staff member, every day.</div>
+        <div class="bx-foot bx-foot-build">
+          <div class="bx-foot-tag">INCLUDED IN YOUR BUILD · SHOPIFY NATIVE</div>
+          <div class="bx-foot-list">Setup · permissions · prompt library · recorded training · 90-day support</div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
